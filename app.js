@@ -35,6 +35,15 @@ function renderFolders(restoreFocus){
    row.append(button);
    if(restoreFocus===folder)button.focus();
   }
+  if(!parent){
+   const philosophy=document.createElement('a');
+   philosophy.className='button philosophy-tab';
+   philosophy.textContent='Philosophy';
+   philosophy.href='https://lyckapc.github.io/salon-philosophy/';
+   philosophy.target='_blank';
+   philosophy.rel='noopener';
+   row.append(philosophy);
+  }
  }
 }
 function render(restoreFocus=null){
