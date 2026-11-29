@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>割引ルール | Lycka</title>
+<style>
+:root{color:#364047;background:#fafaf8;font:16px/1.75 "Yu Gothic UI",Meiryo,sans-serif}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:980px;margin:auto;padding:clamp(16px,4vw,40px)}
+h1{font:500 clamp(26px,5vw,40px)/1.4 "Yu Mincho",Meiryo,serif;margin:0 0 20px}
+.table-wrap{overflow-x:auto;border:1px solid #dce1e2;border-radius:6px;background:white}
+.table-wrap:focus-visible{outline:3px solid #405e6a;outline-offset:3px}
+table{border-collapse:collapse;width:100%;min-width:720px;table-layout:fixed;text-align:left}
+th,td{padding:10px 12px;vertical-align:top;border:1px solid #dce1e2;overflow-wrap:anywhere}
+thead th{background:#e9eef0}
+thead tr:first-child th{background:#526c77;color:white}
+thead th[colspan]{text-align:center}
+tbody th{background:#f3f1ec}
+p{margin:0}
+p+p{margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<h1 id="discount-title">割引ルール(どちらかを選択)</h1>
+<div class="table-wrap" tabindex="0" role="region" aria-labelledby="discount-title">
+<table aria-labelledby="discount-title">
+<colgroup><col style="width:5em"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
+<thead>
+<tr><td></td><th colspan="2" scope="colgroup">チケット（有効期限6ヵ月）</th><th colspan="2" scope="colgroup">次回提案（3カ月以内）</th></tr>
+<tr><th scope="col">媒体</th><th scope="col">HPB</th><th scope="col">ミニモ</th><th scope="col">HPB</th><th scope="col">ミニモ</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">回数</th><td><p>最大2枚まで（計８回）</p></td><td><p>最大2枚まで（計８回）</p></td><td><p>8回目まで</p></td><td><p>４回目まで</p></td></tr>
+<tr><th scope="row">割引</th><td><p>平日２０００円OFF</p><p>土日祝１０００円OFF</p></td><td><p>平日２０００円OFF</p></td><td><p>当日と同じ来店回数でのクーポン</p></td><td><p>初回料金</p></td></tr>
+<tr><th scope="row">条件</th><td><p>クーポンから割引</p><p>初回の方　最大2枚まで</p><p>２回目の方　最大２枚まで</p><p>３回目の方　１枚まで</p></td><td><p>２回目以降の料金より割引</p><p>初回の方　１枚まで</p><p>２回目の方　１枚まで</p><p>HPB以降はミニモ料金表に従う</p></td><td><p>初回次回予約なら初回クーポン</p><p>２回目次回予約なら2回目クーポン</p><p>３回目次回予約なら3回目クーポン</p></td><td><p>５回目以降ミニモ2回目料金</p></td></tr>
+</tbody>
+</table>
+</div>
+</main>
+</body>
+</html>
