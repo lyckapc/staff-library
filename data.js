@@ -1258,5 +1258,14 @@ const documents = [
     "group": "教育カリキュラム",
     "description": "PDF・資料名検索",
     "sections": []
+  },
+  {
+    "id": "salon-on-the-way-home",
+    "videoUrl": "美容室の帰り.mp4",
+    "title": "美容室の帰り",
+    "category": "接客マニュアル",
+    "group": "接客マニュアル / マインド",
+    "description": "動画",
+    "sections": []
   }
 ];
