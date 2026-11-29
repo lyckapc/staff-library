@@ -1,5 +1,14 @@
 const documents = [
   {
+    "id": "3d9cf2230900c8d5",
+    "imageUrl": "career-path.png",
+    "title": "キャリアパス",
+    "category": "PHILOSOPHY",
+    "group": "PHILOSOPHY",
+    "description": "画像・資料名検索",
+    "sections": []
+  },
+  {
     "id": "discount-rules",
     "html": "割引ルール.html",
     "title": "割引ルール",
