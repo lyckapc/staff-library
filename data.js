@@ -1,7 +1,7 @@
 const documents = [
   {
     "id": "point-rewards-catalog",
-    "html": "product-catalog.html?v=b2658de53fd7",
+    "html": "product-catalog.html?v=eb9c213e57c8",
     "title": "商品一覧",
     "category": "商品一覧",
     "group": "商品一覧",
