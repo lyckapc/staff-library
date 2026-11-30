@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>教育理念｜株式会社Lycka</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #333d41;
+      --slate: #4d646f;
+      --paper: #fffefa;
+      --line: #e3e0d9;
+      --accent: #8ca0a6;
+      --serif: "Yu Mincho", "Hiragino Mincho ProN", Meiryo, serif;
+      color: var(--ink);
+      background: #f0ede7;
+      font-family: "Yu Gothic UI", Meiryo, sans-serif;
+      line-height: 1.75;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: clamp(14px, 4vw, 52px);
+    }
+    main {
+      max-width: 960px;
+      margin: auto;
+      padding: 10px clamp(20px, 5vw, 58px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 14px 36px #423c3021;
+    }
+    .topic {
+      display: grid;
+      grid-template-columns: minmax(9rem, 0.26fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 22px;
+      padding: 24px 0;
+    }
+    .topic + .topic { border-top: 1px solid var(--line); }
+    h1, h2, h3, p { margin: 0; }
+    .topic > :is(h1, h2) {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--slate);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+    }
+    .topic > :is(h1, h2)::before {
+      content: "";
+      width: .85em;
+      height: 1px;
+      flex: none;
+      background: var(--accent);
+    }
+    .topic > p {
+      font-family: var(--serif);
+      font-size: clamp(1.05rem, 2.3vw, 1.25rem);
+      line-height: 1.4;
+      letter-spacing: .025em;
+    }
+    .goal-groups {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .goal {
+      padding: 14px;
+      background: #eff3f3;
+      border: 1px solid #dfe7e7;
+      border-radius: 8px;
+    }
+    .goal h3 {
+      padding-bottom: 7px;
+      border-bottom: 1px solid #d3dfe1;
+      color: var(--slate);
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .goal ul {
+      margin: 7px 0 0;
+      padding-inline-start: 1.05em;
+    }
+    .goal li::marker {
+      color: var(--slate);
+      font-size: .75em;
+    }
+    @media (max-width: 760px) {
+      .topic {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+        padding: 17px 0;
+      }
+    }
+    @media (max-width: 600px) {
+      main { padding: 4px 16px; }
+      .topic > p { line-height: 1.55; }
+      .goal-groups { grid-template-columns: minmax(0, 1fr); }
+      .goal {
+        padding: 10px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="topic" aria-labelledby="philosophy-title">
+      <h1 id="philosophy-title">教育理念</h1>
+      <p>お客様の思う理想の美容師像を目指す</p>
+    </section>
+    <section class="topic" aria-labelledby="persona-title">
+      <h2 id="persona-title">社員ペルソナ</h2>
+      <p>寄り添い愛される人</p>
+    </section>
+    <section class="topic" aria-labelledby="policy-title">
+      <h2 id="policy-title">教育方針</h2>
+      <p>成長と尊重を大切に</p>
+    </section>
+    <section class="topic" aria-labelledby="vision-title">
+      <h2 id="vision-title">社員ビジョン</h2>
+      <p>社会性があり自立できる</p>
+    </section>
+    <section class="topic" aria-labelledby="goals-title">
+      <h2 id="goals-title">行動目標</h2>
+      <div class="goal-groups">
+        <div class="goal">
+          <h3>雰囲気がいい</h3>
+          <ul>
+            <li>「いつも笑顔」</li>
+            <li>「チームワーク」</li>
+          </ul>
+        </div>
+        <div class="goal">
+          <h3>技術が上手い</h3>
+          <ul>
+            <li>「技術が早い」</li>
+            <li>「再現性が高い」</li>
+          </ul>
+        </div>
+        <div class="goal">
+          <h3>信頼できる</h3>
+          <ul>
+            <li>「誠実である」</li>
+            <li>「共感できる」</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,12 +1,15 @@
 /* file:// で開けるよう、通信・モジュール読込を使用しません。 */
 const folderSeparator=' / ';
-const careerFolder='PHILOSOPHY';
+const philosophyFolder='PHILOSOPHY';
+const careerFolder=philosophyFolder+folderSeparator+'キャリアパス';
 const folders=[...new Set(documents.flatMap(doc=>{
  const parts=doc.group.split(folderSeparator);
  return parts.map((_,index)=>parts.slice(0,index+1).join(folderSeparator));
 }))].sort((a,b)=>a.localeCompare(b,'ja'));
 const inFolder=(doc,folder)=>!folder||doc.group===folder||doc.group.startsWith(folder+' / ');
-const folderLabel=folder=>folder.split(folderSeparator).map((part,index)=>index===0&&part===careerFolder?'キャリアパス':part).join(folderSeparator);
+const folderLabel=folder=>folder.startsWith(philosophyFolder+folderSeparator)
+ ? folder.slice(philosophyFolder.length+folderSeparator.length)
+ : folder;
 let selected=null,query='',philosophyOpen=false;
 const el=id=>document.getElementById(id);
 const normalize=value=>value.normalize('NFKC').toLocaleLowerCase('ja');
@@ -40,6 +43,14 @@ function appendPhilosophyTabs(navigation,rootRow,restoreFocus){
  career.setAttribute('aria-pressed',String(Boolean(selected&&(selected===careerFolder||selected.startsWith(careerFolder+folderSeparator)))));
  career.onclick=()=>{selected=careerFolder;render(careerFolder)};
  row.append(philosophy,career);
+ const education=documents.find(doc=>doc.id==='education-philosophy');
+ if(education){
+  const link=document.createElement('a');
+  link.className='button philosophy-tab';
+  link.textContent=education.title;
+  link.href='#document/'+education.id;
+  row.append(link);
+ }
  navigation.append(row);
  if(restoreFocus===careerFolder)career.focus();
 }
@@ -49,6 +60,7 @@ function renderFolders(restoreFocus){
  const selectedParts=selected?selected.split(folderSeparator):[];
  const levels=['',...selectedParts.map((_,index)=>selectedParts.slice(0,index+1).join(folderSeparator))];
  for(const parent of levels){
+  if(parent===philosophyFolder)continue;
   const folderDepth=parent?parent.split(folderSeparator).length+1:1;
   const children=folders.filter(folder=>folder.split(folderSeparator).length===folderDepth&&(!parent||folder.startsWith(parent+folderSeparator)));
   if(parent==='ルール'){
@@ -62,7 +74,7 @@ function renderFolders(restoreFocus){
   row.setAttribute('role','group');
   row.setAttribute('aria-label',parent?folderLabel(parent)+'のフォルダー':'資料の分類');
   navigation.append(row);
-  const rowFolders=parent?children:['',...children.filter(folder=>folder!==careerFolder)];
+  const rowFolders=parent?children:['',...children.filter(folder=>folder!==philosophyFolder)];
   for(const folder of rowFolders){
    const button=document.createElement('button');
    button.type='button';
@@ -91,7 +103,11 @@ function render(restoreFocus=null){
  el('results').hidden=!showResults;
  el('results').replaceChildren();
  if(!showResults)return;
- const filtered=documents.filter(d=>inFolder(d,selected)&&words.every(word=>normalize(d.title+' '+d.sections.map(s=>s.lines.join(' ')).join(' ')).includes(word)));
+ const filtered=documents.filter(d=>{
+  if(!inFolder(d,selected))return false;
+  const searchable=normalize([d.title,...d.sections.flatMap(section=>[section.title,...section.lines])].join(' '));
+  return words.every(word=>searchable.includes(word));
+ });
  el('current-category').textContent=selected?folderLabel(selected):'すべての資料';el('count').textContent=`${filtered.length}件${query?'（検索結果）':''}`;
  if(!filtered.length){const box=document.createElement('div');box.className='empty';const heading=document.createElement('p');heading.textContent=query?'該当する資料がありません':'資料はまだ登録されていません';const note=document.createElement('p');note.textContent=query?'別のキーワードや分類でお探しください。':'資料を追加すると、ここに表示されます。';box.append(heading,note);el('results').append(box)}
  const results=el('results');

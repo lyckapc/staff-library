@@ -13,9 +13,43 @@ const documents = [
     "imageUrl": "career-path.png",
     "title": "キャリアパス",
     "category": "PHILOSOPHY",
-    "group": "PHILOSOPHY",
+    "group": "PHILOSOPHY / キャリアパス",
     "description": "画像・資料名検索",
     "sections": []
+  },
+  {
+    "id": "education-philosophy",
+    "html": "education-philosophy.html?v=e48d9924d328",
+    "title": "教育理念",
+    "category": "PHILOSOPHY",
+    "group": "PHILOSOPHY / 教育理念",
+    "description": "HTML・本文検索",
+    "sections": [
+      {
+        "title": "教育理念",
+        "lines": ["お客様の思う理想の美容師像を目指す"]
+      },
+      {
+        "title": "社員ペルソナ",
+        "lines": ["寄り添い愛される人"]
+      },
+      {
+        "title": "教育方針",
+        "lines": ["成長と尊重を大切に"]
+      },
+      {
+        "title": "社員ビジョン",
+        "lines": ["社会性があり自立できる"]
+      },
+      {
+        "title": "行動目標",
+        "lines": [
+          "雰囲気がいい\n「いつも笑顔」「チームワーク」",
+          "技術が上手い\n「技術が早い」「再現性が高い」",
+          "信頼できる\n「誠実である」「共感できる」"
+        ]
+      }
+    ]
   },
   {
     "id": "discount-rules",
