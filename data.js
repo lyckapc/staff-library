@@ -1,5 +1,14 @@
 const documents = [
   {
+    "id": "point-rewards-catalog",
+    "html": "product-catalog.html?v=b2658de53fd7",
+    "title": "商品一覧",
+    "category": "商品一覧",
+    "group": "商品一覧",
+    "description": "商品番号・商品名・写真・商品説明",
+    "sections": []
+  },
+  {
     "id": "3d9cf2230900c8d5",
     "imageUrl": "career-path.png",
     "title": "キャリアパス",
