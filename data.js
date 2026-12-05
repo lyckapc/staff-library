@@ -10,11 +10,11 @@ const documents = [
   },
   {
     "id": "retail-purchase-prices",
-    "html": "retail-purchase-prices.html?v=82c26a2998ba",
+    "html": "retail-purchase-prices.html?v=ceaad17b10c3",
     "title": "店販仕入価格表",
     "category": "商品一覧",
     "group": "商品一覧",
-    "description": "税抜価格と税込価格。税抜価格の入力で税込価格を自動計算。",
+    "description": "",
     "sections": []
   },
   {

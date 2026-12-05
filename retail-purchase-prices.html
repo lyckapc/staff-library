@@ -9,7 +9,6 @@
       color-scheme: light;
       --ink: #20384c;
       --navy: #1c405e;
-      --soft-ink: #425f76;
       --paper: #f6fafe;
       --stripe: #eef6fc;
       --blue: #d7eaf9;
@@ -22,21 +21,12 @@
       font: 1rem/1.55 "Yu Gothic", Meiryo, sans-serif;
     }
     .wrap { width: min(84rem, 100% - 2rem); margin-inline: auto; }
+    main { padding-bottom: 1.5rem; }
     header { padding-block: 2rem 1.6rem; background: var(--blue); border-bottom: 1px solid var(--line); }
     h1 { margin: 0; font-size: clamp(1.65rem, 3.5vw, 2.7rem); line-height: 1.25; color: var(--navy); }
-    p { margin: .45rem 0 0; }
-    .terms, footer { color: var(--soft-ink); }
-    .terms span { display: inline-block; margin-right: .8rem; }
-    .toolbar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: .75rem 1.2rem; flex-wrap: wrap; padding-block: 1rem;
-    }
-    nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+    .unit { font-size: .95rem; font-weight: normal; white-space: nowrap; }
+    nav { display: flex; gap: 1.1rem; flex-wrap: wrap; padding-block: 1rem; }
     a { color: var(--navy); text-underline-offset: .23em; font-weight: bold; }
-    button {
-      font: inherit; font-weight: bold; color: #fff; background: var(--navy);
-      padding: .47rem .85rem; border: 1px solid transparent; border-radius: .35rem; cursor: pointer;
-    }
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
     .tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
     section { min-width: 0; scroll-margin-top: .5rem; }
@@ -60,7 +50,6 @@
     input[aria-invalid="true"] { border-color: #aa3f34; }
     output[data-invalid] { color: #8f352e; font-size: .8rem; }
     .gross { font-weight: 600; overflow-wrap: anywhere; }
-    footer { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-block: .85rem 1.5rem; font-size: .88rem; }
     @media (max-width: 64rem) {
       .tables { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
       .wrap { width: min(43rem, 100% - 1.25rem); }
@@ -72,7 +61,7 @@
       body, header { background: #fff; }
       header { padding-block: 0 .7rem; }
       .wrap { width: 100%; }
-      .toolbar, #instructions { display: none; }
+      nav { display: none; }
       .tables { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
       h2 { break-after: avoid; }
       tr { break-inside: avoid; }
@@ -82,16 +71,11 @@
 <body>
   <header>
     <div class="wrap">
-      <h1>店販仕入価格表</h1>
-      <p class="terms"><span>金額は円</span><span>消費税率10％</span><span>税込価格は1円未満を四捨五入</span></p>
-      <p id="instructions">商品名と税抜価格を入力・編集できます。編集内容を残すには「編集したHTMLを保存」を押してください。</p>
+      <h1>店販仕入価格表 <span class="unit">（円）</span></h1>
     </div>
   </header>
   <main class="wrap">
-    <div class="toolbar">
-      <nav aria-label="一覧の目次"><a href="#kana">五十音順</a><a href="#latin">アルファベット順</a></nav>
-      <button type="button" id="save">編集したHTMLを保存</button>
-    </div>
+    <nav aria-label="一覧の目次"><a href="#kana">五十音順</a><a href="#latin">アルファベット順</a></nav>
     <div class="tables">
 
       <section id="kana" aria-labelledby="kana-title">
@@ -178,7 +162,6 @@
       </section>
     </div>
   </main>
-  <footer class="wrap">出典　店販仕入価格「コスト表」</footer>
   <script>
     "use strict";
     const formatter = new Intl.NumberFormat("ja-JP");
@@ -192,9 +175,8 @@
       const net = parseNet(input.value);
       const gross = input.closest("tr").querySelector("output");
       const invalid = net === undefined;
-      input.setCustomValidity(invalid ? "税抜価格は0以上の整数で入力してください。" : "");
-      input.toggleAttribute("aria-invalid", invalid);
       if (invalid) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
       gross.toggleAttribute("data-invalid", invalid);
       gross.textContent = invalid ? "数字を入力" : net === null ? "" : formatter.format((net * 11n + 5n) / 10n);
     }
@@ -205,28 +187,6 @@
         if (typeof net === "bigint") input.value = formatter.format(net);
       });
       updatePrice(input);
-    });
-    document.getElementById("save").addEventListener("click", () => {
-      const invalidInput = document.querySelector(".net[aria-invalid]");
-      if (invalidInput) {
-        invalidInput.focus();
-        invalidInput.reportValidity();
-        return;
-      }
-      const copy = document.documentElement.cloneNode(true);
-      const currentFields = document.querySelectorAll("input, textarea");
-      copy.querySelectorAll("input, textarea").forEach((field, index) => {
-        const value = currentFields[index].value;
-        if (field.tagName === "TEXTAREA") field.textContent = value;
-        else field.setAttribute("value", value);
-      });
-      const file = new Blob(["<!doctype html>\n", copy.outerHTML], { type: "text/html;charset=utf-8" });
-      const address = URL.createObjectURL(file);
-      const link = document.createElement("a");
-      link.href = address;
-      link.download = "店販仕入価格_編集済み.html";
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(address), 1000);
     });
   </script>
 </body>
