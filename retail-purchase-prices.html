@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>店販仕入価格表</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #20384c;
+      --navy: #1c405e;
+      --soft-ink: #425f76;
+      --paper: #f6fafe;
+      --stripe: #eef6fc;
+      --blue: #d7eaf9;
+      --line: #b8d1e4;
+      --focus: #27608d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: var(--ink); background: var(--paper);
+      font: 1rem/1.55 "Yu Gothic", Meiryo, sans-serif;
+    }
+    .wrap { width: min(84rem, 100% - 2rem); margin-inline: auto; }
+    header { padding-block: 2rem 1.6rem; background: var(--blue); border-bottom: 1px solid var(--line); }
+    h1 { margin: 0; font-size: clamp(1.65rem, 3.5vw, 2.7rem); line-height: 1.25; color: var(--navy); }
+    p { margin: .45rem 0 0; }
+    .terms, footer { color: var(--soft-ink); }
+    .terms span { display: inline-block; margin-right: .8rem; }
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: .75rem 1.2rem; flex-wrap: wrap; padding-block: 1rem;
+    }
+    nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
+    a { color: var(--navy); text-underline-offset: .23em; font-weight: bold; }
+    button {
+      font: inherit; font-weight: bold; color: #fff; background: var(--navy);
+      padding: .47rem .85rem; border: 1px solid transparent; border-radius: .35rem; cursor: pointer;
+    }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    section { min-width: 0; scroll-margin-top: .5rem; }
+    h2 { font-size: 1.25rem; margin: 0 0 .55rem; color: var(--navy); }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--line); }
+    th, td { border: 1px solid var(--line); }
+    th { background: var(--blue); color: var(--navy); text-align: left; padding: .4rem .55rem; }
+    .price-column { width: 6rem; }
+    th:nth-child(n + 2) { text-align: right; }
+    td { background: #fff; padding: .16rem .24rem; }
+    tr:nth-child(even) td { background: var(--stripe); }
+    input, textarea, output { display: block; width: 100%; min-width: 0; padding: .29rem .31rem; }
+    input, textarea {
+      border: 1px solid transparent; border-radius: .2rem; background: transparent;
+      color: inherit; font: inherit;
+    }
+    textarea { field-sizing: content; min-height: 2.25rem; resize: none; overflow-wrap: anywhere; }
+    input:hover, textarea:hover { border-color: var(--line); }
+    input:focus, textarea:focus { background: #fff; }
+    .net, .gross { text-align: right; font-variant-numeric: tabular-nums; }
+    input[aria-invalid="true"] { border-color: #aa3f34; }
+    output[data-invalid] { color: #8f352e; font-size: .8rem; }
+    .gross { font-weight: 600; overflow-wrap: anywhere; }
+    footer { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-block: .85rem 1.5rem; font-size: .88rem; }
+    @media (max-width: 64rem) {
+      .tables { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+      .wrap { width: min(43rem, 100% - 1.25rem); }
+    }
+    @media (max-width: 30rem) {
+      .price-column { width: 4.4rem; }
+    }
+    @media print {
+      body, header { background: #fff; }
+      header { padding-block: 0 .7rem; }
+      .wrap { width: 100%; }
+      .toolbar, #instructions { display: none; }
+      .tables { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+      h2 { break-after: avoid; }
+      tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>店販仕入価格表</h1>
+      <p class="terms"><span>金額は円</span><span>消費税率10％</span><span>税込価格は1円未満を四捨五入</span></p>
+      <p id="instructions">商品名と税抜価格を入力・編集できます。編集内容を残すには「編集したHTMLを保存」を押してください。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="toolbar">
+      <nav aria-label="一覧の目次"><a href="#kana">五十音順</a><a href="#latin">アルファベット順</a></nav>
+      <button type="button" id="save">編集したHTMLを保存</button>
+    </div>
+    <div class="tables">
+
+      <section id="kana" aria-labelledby="kana-title">
+        <h2 id="kana-title">五十音順</h2>
+        <table aria-labelledby="kana-title">
+          <colgroup><col><col class="price-column"><col class="price-column"></colgroup>
+          <thead><tr><th scope="col">商品名</th><th scope="col">税抜</th><th scope="col">税込</th></tr></thead>
+          <tbody>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 1行目 商品名">インターバルリケア</textarea></td><td><input class="net" aria-label="五十音順 1行目 税抜価格（円）" inputmode="numeric" value="1,050"></td><td><output class="gross" aria-label="五十音順 1行目 税込価格（円）">1,155</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 2行目 商品名">ステイフォグ</textarea></td><td><input class="net" aria-label="五十音順 2行目 税抜価格（円）" inputmode="numeric" value="784"></td><td><output class="gross" aria-label="五十音順 2行目 税込価格（円）">862</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 3行目 商品名">スパッシュベビィ</textarea></td><td><input class="net" aria-label="五十音順 3行目 税抜価格（円）" inputmode="numeric" value="1,540"></td><td><output class="gross" aria-label="五十音順 3行目 税込価格（円）">1,694</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 4行目 商品名">爪磨き</textarea></td><td><input class="net" aria-label="五十音順 4行目 税抜価格（円）" inputmode="numeric" value="385"></td><td><output class="gross" aria-label="五十音順 4行目 税込価格（円）">424</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 5行目 商品名">デミUVスプレー</textarea></td><td><input class="net" aria-label="五十音順 5行目 税抜価格（円）" inputmode="numeric" value="700"></td><td><output class="gross" aria-label="五十音順 5行目 税込価格（円）">770</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 6行目 商品名">ハードワックス</textarea></td><td><input class="net" aria-label="五十音順 6行目 税抜価格（円）" inputmode="numeric" value="650"></td><td><output class="gross" aria-label="五十音順 6行目 税込価格（円）">715</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 7行目 商品名">ハイクラッチフィズ</textarea></td><td><input class="net" aria-label="五十音順 7行目 税抜価格（円）" inputmode="numeric" value="784"></td><td><output class="gross" aria-label="五十音順 7行目 税込価格（円）">862</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 8行目 商品名">フーチェまつ毛美容液</textarea></td><td><input class="net" aria-label="五十音順 8行目 税抜価格（円）" inputmode="numeric" value="1,575"></td><td><output class="gross" aria-label="五十音順 8行目 税込価格（円）">1,733</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 9行目 商品名">プリンセスミルク</textarea></td><td><input class="net" aria-label="五十音順 9行目 税抜価格（円）" inputmode="numeric" value="4,200"></td><td><output class="gross" aria-label="五十音順 9行目 税込価格（円）">4,620</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 10行目 商品名">マザーリペル</textarea></td><td><input class="net" aria-label="五十音順 10行目 税抜価格（円）" inputmode="numeric" value="4,040"></td><td><output class="gross" aria-label="五十音順 10行目 税込価格（円）">4,444</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 11行目 商品名">ミディアムソフトワックス</textarea></td><td><input class="net" aria-label="五十音順 11行目 税抜価格（円）" inputmode="numeric" value="650"></td><td><output class="gross" aria-label="五十音順 11行目 税込価格（円）">715</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 12行目 商品名">メリーマスク</textarea></td><td><input class="net" aria-label="五十音順 12行目 税抜価格（円）" inputmode="numeric" value="600"></td><td><output class="gross" aria-label="五十音順 12行目 税込価格（円）">660</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 13行目 商品名">モコ</textarea></td><td><input class="net" aria-label="五十音順 13行目 税抜価格（円）" inputmode="numeric" value="2,660"></td><td><output class="gross" aria-label="五十音順 13行目 税込価格（円）">2,926</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 14行目 商品名">ラッシュアディクト</textarea></td><td><input class="net" aria-label="五十音順 14行目 税抜価格（円）" inputmode="numeric" value="5,500"></td><td><output class="gross" aria-label="五十音順 14行目 税込価格（円）">6,050</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 15行目 商品名">ラメラスパミルク</textarea></td><td><input class="net" aria-label="五十音順 15行目 税抜価格（円）" inputmode="numeric" value="3,360"></td><td><output class="gross" aria-label="五十音順 15行目 税込価格（円）">3,696</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 16行目 商品名">リスティコSP&amp;TR100ml</textarea></td><td><input class="net" aria-label="五十音順 16行目 税抜価格（円）" inputmode="numeric" value="1,080"></td><td><output class="gross" aria-label="五十音順 16行目 税込価格（円）">1,188</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 17行目 商品名">リスティコSP100ml</textarea></td><td><input class="net" aria-label="五十音順 17行目 税抜価格（円）" inputmode="numeric" value="510"></td><td><output class="gross" aria-label="五十音順 17行目 税込価格（円）">561</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 18行目 商品名">リスティコSP500</textarea></td><td><input class="net" aria-label="五十音順 18行目 税抜価格（円）" inputmode="numeric" value="2,200"></td><td><output class="gross" aria-label="五十音順 18行目 税込価格（円）">2,420</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 19行目 商品名">リスティコTR100g</textarea></td><td><input class="net" aria-label="五十音順 19行目 税抜価格（円）" inputmode="numeric" value="570"></td><td><output class="gross" aria-label="五十音順 19行目 税込価格（円）">627</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 20行目 商品名">リスティコTR500</textarea></td><td><input class="net" aria-label="五十音順 20行目 税抜価格（円）" inputmode="numeric" value="2,800"></td><td><output class="gross" aria-label="五十音順 20行目 税込価格（円）">3,080</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 21行目 商品名">リスティコオイル</textarea></td><td><input class="net" aria-label="五十音順 21行目 税抜価格（円）" inputmode="numeric" value="1,400"></td><td><output class="gross" aria-label="五十音順 21行目 税込価格（円）">1,540</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 22行目 商品名">リスティコスキャルプローション</textarea></td><td><input class="net" aria-label="五十音順 22行目 税抜価格（円）" inputmode="numeric" value="2,280"></td><td><output class="gross" aria-label="五十音順 22行目 税込価格（円）">2,508</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 23行目 商品名">リスティコプレミアムSP</textarea></td><td><input class="net" aria-label="五十音順 23行目 税抜価格（円）" inputmode="numeric" value="2,900"></td><td><output class="gross" aria-label="五十音順 23行目 税込価格（円）">3,190</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 24行目 商品名">リスティコプレミアムTR</textarea></td><td><input class="net" aria-label="五十音順 24行目 税抜価格（円）" inputmode="numeric" value="3,600"></td><td><output class="gross" aria-label="五十音順 24行目 税込価格（円）">3,960</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 25行目 商品名">リスティコミスト</textarea></td><td><input class="net" aria-label="五十音順 25行目 税抜価格（円）" inputmode="numeric" value="1,350"></td><td><output class="gross" aria-label="五十音順 25行目 税込価格（円）">1,485</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 26行目 商品名">リッカSP&amp;TR(300&amp;200)</textarea></td><td><input class="net" aria-label="五十音順 26行目 税抜価格（円）" inputmode="numeric" value="2,333"></td><td><output class="gross" aria-label="五十音順 26行目 税込価格（円）">2,566</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 27行目 商品名">リッカSP&amp;TR100</textarea></td><td><input class="net" aria-label="五十音順 27行目 税抜価格（円）" inputmode="numeric" value="894"></td><td><output class="gross" aria-label="五十音順 27行目 税込価格（円）">983</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 28行目 商品名">リッカSP100ml</textarea></td><td><input class="net" aria-label="五十音順 28行目 税抜価格（円）" inputmode="numeric" value="427"></td><td><output class="gross" aria-label="五十音順 28行目 税込価格（円）">470</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 29行目 商品名">リッカSP300ml</textarea></td><td><input class="net" aria-label="五十音順 29行目 税抜価格（円）" inputmode="numeric" value="1,340"></td><td><output class="gross" aria-label="五十音順 29行目 税込価格（円）">1,474</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 30行目 商品名">リッカSP500ml</textarea></td><td><input class="net" aria-label="五十音順 30行目 税抜価格（円）" inputmode="numeric" value="2,659"></td><td><output class="gross" aria-label="五十音順 30行目 税込価格（円）">2,925</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 31行目 商品名">リッカTR100g</textarea></td><td><input class="net" aria-label="五十音順 31行目 税抜価格（円）" inputmode="numeric" value="467"></td><td><output class="gross" aria-label="五十音順 31行目 税込価格（円）">514</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 32行目 商品名">リッカTR200g</textarea></td><td><input class="net" aria-label="五十音順 32行目 税抜価格（円）" inputmode="numeric" value="993"></td><td><output class="gross" aria-label="五十音順 32行目 税込価格（円）">1,092</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 33行目 商品名">リッカTR500g</textarea></td><td><input class="net" aria-label="五十音順 33行目 税抜価格（円）" inputmode="numeric" value="2,915"></td><td><output class="gross" aria-label="五十音順 33行目 税込価格（円）">3,207</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 34行目 商品名"></textarea></td><td><input class="net" aria-label="五十音順 34行目 税抜価格（円）" inputmode="numeric" value=""></td><td><output class="gross" aria-label="五十音順 34行目 税込価格（円）"></output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 35行目 商品名"></textarea></td><td><input class="net" aria-label="五十音順 35行目 税抜価格（円）" inputmode="numeric" value=""></td><td><output class="gross" aria-label="五十音順 35行目 税込価格（円）"></output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 36行目 商品名"></textarea></td><td><input class="net" aria-label="五十音順 36行目 税抜価格（円）" inputmode="numeric" value=""></td><td><output class="gross" aria-label="五十音順 36行目 税込価格（円）"></output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="五十音順 37行目 商品名"></textarea></td><td><input class="net" aria-label="五十音順 37行目 税抜価格（円）" inputmode="numeric" value=""></td><td><output class="gross" aria-label="五十音順 37行目 税込価格（円）"></output></td></tr>
+          </tbody>
+        </table>
+      </section>
+      <section id="latin" aria-labelledby="latin-title">
+        <h2 id="latin-title">アルファベット順</h2>
+        <table aria-labelledby="latin-title">
+          <colgroup><col><col class="price-column"><col class="price-column"></colgroup>
+          <thead><tr><th scope="col">商品名</th><th scope="col">税抜</th><th scope="col">税込</th></tr></thead>
+          <tbody>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 1行目 商品名">N.オムシアクリーム 40g</textarea></td><td><input class="net" aria-label="アルファベット順 1行目 税抜価格（円）" inputmode="numeric" value="546"></td><td><output class="gross" aria-label="アルファベット順 1行目 税込価格（円）">601</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 2行目 商品名">N.オムシアクリーム 100g</textarea></td><td><input class="net" aria-label="アルファベット順 2行目 税抜価格（円）" inputmode="numeric" value="819"></td><td><output class="gross" aria-label="アルファベット順 2行目 税込価格（円）">901</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 3行目 商品名">N.ジェルバーム 40g</textarea></td><td><input class="net" aria-label="アルファベット順 3行目 税抜価格（円）" inputmode="numeric" value="546"></td><td><output class="gross" aria-label="アルファベット順 3行目 税込価格（円）">601</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 4行目 商品名">N.ジェルバーム 100g</textarea></td><td><input class="net" aria-label="アルファベット順 4行目 税抜価格（円）" inputmode="numeric" value="819"></td><td><output class="gross" aria-label="アルファベット順 4行目 税込価格（円）">901</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 5行目 商品名">N.セラム40g</textarea></td><td><input class="net" aria-label="アルファベット順 5行目 税抜価格（円）" inputmode="numeric" value="546"></td><td><output class="gross" aria-label="アルファベット順 5行目 税込価格（円）">601</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 6行目 商品名">N.セラム94g</textarea></td><td><input class="net" aria-label="アルファベット順 6行目 税抜価格（円）" inputmode="numeric" value="819"></td><td><output class="gross" aria-label="アルファベット順 6行目 税込価格（円）">901</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 7行目 商品名">N.ハンドゲル</textarea></td><td><input class="net" aria-label="アルファベット順 7行目 税抜価格（円）" inputmode="numeric" value="588"></td><td><output class="gross" aria-label="アルファベット順 7行目 税込価格（円）">647</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 8行目 商品名">N.ポリッシュ30ml</textarea></td><td><input class="net" aria-label="アルファベット順 8行目 税抜価格（円）" inputmode="numeric" value="546"></td><td><output class="gross" aria-label="アルファベット順 8行目 税込価格（円）">601</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 9行目 商品名">N.ポリッシュ30ml×2</textarea></td><td><input class="net" aria-label="アルファベット順 9行目 税抜価格（円）" inputmode="numeric" value="1,092"></td><td><output class="gross" aria-label="アルファベット順 9行目 税込価格（円）">1,201</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 10行目 商品名">N.ポリッシュ150ml</textarea></td><td><input class="net" aria-label="アルファベット順 10行目 税抜価格（円）" inputmode="numeric" value="1,638"></td><td><output class="gross" aria-label="アルファベット順 10行目 税込価格（円）">1,802</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 11行目 商品名">OggiOttoSP</textarea></td><td><input class="net" aria-label="アルファベット順 11行目 税抜価格（円）" inputmode="numeric" value="2,310"></td><td><output class="gross" aria-label="アルファベット順 11行目 税込価格（円）">2,541</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 12行目 商品名">OggiOttoSP&amp;TR</textarea></td><td><input class="net" aria-label="アルファベット順 12行目 税抜価格（円）" inputmode="numeric" value="4,620"></td><td><output class="gross" aria-label="アルファベット順 12行目 税込価格（円）">5,082</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 13行目 商品名">OggiOttoTR</textarea></td><td><input class="net" aria-label="アルファベット順 13行目 税抜価格（円）" inputmode="numeric" value="2,310"></td><td><output class="gross" aria-label="アルファベット順 13行目 税込価格（円）">2,541</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 14行目 商品名">OggiOttoアウトバスセット</textarea></td><td><input class="net" aria-label="アルファベット順 14行目 税抜価格（円）" inputmode="numeric" value="1,848"></td><td><output class="gross" aria-label="アルファベット順 14行目 税込価格（円）">2,033</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 15行目 商品名">OggiOttoオイル</textarea></td><td><input class="net" aria-label="アルファベット順 15行目 税抜価格（円）" inputmode="numeric" value="2,376"></td><td><output class="gross" aria-label="アルファベット順 15行目 税込価格（円）">2,614</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 16行目 商品名">OggiOttoスパジェル</textarea></td><td><input class="net" aria-label="アルファベット順 16行目 税抜価格（円）" inputmode="numeric" value="1,320"></td><td><output class="gross" aria-label="アルファベット順 16行目 税込価格（円）">1,452</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 17行目 商品名">OggiOttoスプレー</textarea></td><td><input class="net" aria-label="アルファベット順 17行目 税抜価格（円）" inputmode="numeric" value="1,848"></td><td><output class="gross" aria-label="アルファベット順 17行目 税込価格（円）">2,033</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 18行目 商品名">OggiOttoバーム</textarea></td><td><input class="net" aria-label="アルファベット順 18行目 税抜価格（円）" inputmode="numeric" value="1,848"></td><td><output class="gross" aria-label="アルファベット順 18行目 税込価格（円）">2,033</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 19行目 商品名">OggiOttoハンドムース</textarea></td><td><input class="net" aria-label="アルファベット順 19行目 税抜価格（円）" inputmode="numeric" value="1,540"></td><td><output class="gross" aria-label="アルファベット順 19行目 税込価格（円）">1,694</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 20行目 商品名">OggiOttoホイップ</textarea></td><td><input class="net" aria-label="アルファベット順 20行目 税抜価格（円）" inputmode="numeric" value="2,244"></td><td><output class="gross" aria-label="アルファベット順 20行目 税込価格（円）">2,468</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 21行目 商品名">OggiOttoミスト</textarea></td><td><input class="net" aria-label="アルファベット順 21行目 税抜価格（円）" inputmode="numeric" value="2,244"></td><td><output class="gross" aria-label="アルファベット順 21行目 税込価格（円）">2,468</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 22行目 商品名">OggiOttoミルク</textarea></td><td><input class="net" aria-label="アルファベット順 22行目 税抜価格（円）" inputmode="numeric" value="2,310"></td><td><output class="gross" aria-label="アルファベット順 22行目 税込価格（円）">2,541</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 23行目 商品名">SWスプレー</textarea></td><td><input class="net" aria-label="アルファベット順 23行目 税抜価格（円）" inputmode="numeric" value="784"></td><td><output class="gross" aria-label="アルファベット順 23行目 税込価格（円）">862</output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 24行目 商品名"></textarea></td><td><input class="net" aria-label="アルファベット順 24行目 税抜価格（円）" inputmode="numeric" value=""></td><td><output class="gross" aria-label="アルファベット順 24行目 税込価格（円）"></output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 25行目 商品名"></textarea></td><td><input class="net" aria-label="アルファベット順 25行目 税抜価格（円）" inputmode="numeric" value=""></td><td><output class="gross" aria-label="アルファベット順 25行目 税込価格（円）"></output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 26行目 商品名"></textarea></td><td><input class="net" aria-label="アルファベット順 26行目 税抜価格（円）" inputmode="numeric" value=""></td><td><output class="gross" aria-label="アルファベット順 26行目 税込価格（円）"></output></td></tr>
+            <tr><td><textarea class="name" rows="1" aria-label="アルファベット順 27行目 商品名"></textarea></td><td><input class="net" aria-label="アルファベット順 27行目 税抜価格（円）" inputmode="numeric" value=""></td><td><output class="gross" aria-label="アルファベット順 27行目 税込価格（円）"></output></td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">出典　店販仕入価格「コスト表」</footer>
+  <script>
+    "use strict";
+    const formatter = new Intl.NumberFormat("ja-JP");
+    function parseNet(value) {
+      const normalized = value.normalize("NFKC").trim();
+      if (!normalized) return null;
+      if (!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(normalized)) return undefined;
+      return BigInt(normalized.replaceAll(",", ""));
+    }
+    function updatePrice(input) {
+      const net = parseNet(input.value);
+      const gross = input.closest("tr").querySelector("output");
+      const invalid = net === undefined;
+      input.setCustomValidity(invalid ? "税抜価格は0以上の整数で入力してください。" : "");
+      input.toggleAttribute("aria-invalid", invalid);
+      if (invalid) input.setAttribute("aria-invalid", "true");
+      gross.toggleAttribute("data-invalid", invalid);
+      gross.textContent = invalid ? "数字を入力" : net === null ? "" : formatter.format((net * 11n + 5n) / 10n);
+    }
+    document.querySelectorAll(".net").forEach((input) => {
+      input.addEventListener("input", () => updatePrice(input));
+      input.addEventListener("blur", () => {
+        const net = parseNet(input.value);
+        if (typeof net === "bigint") input.value = formatter.format(net);
+      });
+      updatePrice(input);
+    });
+    document.getElementById("save").addEventListener("click", () => {
+      const invalidInput = document.querySelector(".net[aria-invalid]");
+      if (invalidInput) {
+        invalidInput.focus();
+        invalidInput.reportValidity();
+        return;
+      }
+      const copy = document.documentElement.cloneNode(true);
+      const currentFields = document.querySelectorAll("input, textarea");
+      copy.querySelectorAll("input, textarea").forEach((field, index) => {
+        const value = currentFields[index].value;
+        if (field.tagName === "TEXTAREA") field.textContent = value;
+        else field.setAttribute("value", value);
+      });
+      const file = new Blob(["<!doctype html>\n", copy.outerHTML], { type: "text/html;charset=utf-8" });
+      const address = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = address;
+      link.download = "店販仕入価格_編集済み.html";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(address), 1000);
+    });
+  </script>
+</body>
+</html>
