@@ -10,7 +10,7 @@ const documents = [
   },
   {
     "id": "retail-purchase-prices",
-    "html": "retail-purchase-prices.html?v=ceaad17b10c3",
+    "html": "retail-purchase-prices.html?v=abea7a706e7c",
     "title": "店販仕入価格表",
     "category": "商品一覧",
     "group": "商品一覧",
